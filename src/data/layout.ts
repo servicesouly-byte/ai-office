@@ -50,6 +50,8 @@ export interface Furniture {
 export interface Zone {
   id: string;
   label: string;
+  /** a shorter label for small screens */
+  short: string;
   rect: Rect;
   color: string;
   dept?: DeptId;
@@ -99,11 +101,11 @@ export const WALLS: WallSeg[] = [
 ];
 
 export const ZONES: Zone[] = [
-  { id: 'meeting', label: 'غرفة الاجتماعات', rect: MEETING_ROOM, color: '#64748b' },
-  { id: 'exec', label: 'مكتب المدير العام', rect: CEO_ROOM, color: dept('exec').color, dept: 'exec' },
-  { id: 'lounge', label: 'الاستقبال', rect: LOUNGE, color: '#0d9488' },
-  { id: 'hall', label: 'المساعدة التنفيذية', rect: { x: 12, z: 8.6, w: 10, d: 5.6 }, color: '#a16207' },
-  ...WORK_DEPTS.map((id) => ({ id, label: dept(id).name, rect: dept(id).room, color: dept(id).color, dept: id })),
+  { id: 'meeting', label: 'غرفة الاجتماعات', short: 'الاجتماعات', rect: MEETING_ROOM, color: '#64748b' },
+  { id: 'exec', label: 'مكتب المدير العام', short: 'المدير العام', rect: CEO_ROOM, color: dept('exec').color, dept: 'exec' },
+  { id: 'lounge', label: 'الاستقبال', short: 'الاستقبال', rect: LOUNGE, color: '#0d9488' },
+  { id: 'hall', label: 'المساعدة التنفيذية', short: 'المساعدة', rect: { x: 12, z: 8.6, w: 10, d: 5.6 }, color: '#a16207' },
+  ...WORK_DEPTS.map((id) => ({ id, label: dept(id).name, short: dept(id).short, rect: dept(id).room, color: dept(id).color, dept: id })),
 ];
 
 // ---- seats ----------------------------------------------------------------

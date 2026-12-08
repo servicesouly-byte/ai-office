@@ -31,9 +31,12 @@ export class OfficeRenderer {
   private governor = new QualityGovernor();
   private ro: ResizeObserver;
   private wasRecording = false;
+  private sized = false;
   private unsub: () => void;
 
   constructor(private container: HTMLElement) {
+    // the browser must not scroll or zoom the page while fingers move the scene
+    container.style.touchAction = 'none';
     try {
       const r = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
       r.shadowMap.enabled = true;
@@ -133,8 +136,12 @@ export class OfficeRenderer {
     const r = this.container.getBoundingClientRect();
     this.w = Math.max(1, Math.floor(r.width));
     this.h = Math.max(1, Math.floor(r.height));
+    const wasPortrait = this.rig.portrait;
     this.rig.resize(this.w, this.h);
     this.renderer?.setSize(this.w, this.h, false);
+    // turning the phone, or a first real size, brings back the view that fits the screen
+    if (wasPortrait !== this.rig.portrait || !this.sized) this.rig.home(!this.sized);
+    this.sized = this.w > 50 && this.h > 50;
   }
 
   private frame(ms: number): void {
@@ -179,6 +186,13 @@ export class OfficeRenderer {
     ray.setFromCamera(ndc, this.rig.camera);
     const hits = ray.intersectObjects([...this.views.values()].map((v) => v.hit), false);
     return hits[0]?.object.userData.agentId;
+  }
+
+  /** where a point of the office is on the page */
+  projectPoint(x: number, y: number, z: number): { x: number; y: number } {
+    const v = new THREE.Vector3(x, y, z).project(this.rig.camera);
+    const rect = this.container.getBoundingClientRect();
+    return { x: rect.left + (v.x * 0.5 + 0.5) * rect.width, y: rect.top + (-v.y * 0.5 + 0.5) * rect.height };
   }
 
   /** where a character is on the page, for the tests and the interface */

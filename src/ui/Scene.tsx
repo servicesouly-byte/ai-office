@@ -44,23 +44,27 @@ export function Scene() {
   );
 }
 
+/** room labels are placed in this order; earlier ones keep their place when labels meet */
+const LABEL_ORDER = ['exec', 'hall', 'civil', 'docs', 'general', 'clients', 'meeting', 'lounge'];
+
 function ZoneLabel({ id }: { id: string }) {
   const ref = useRef<HTMLDivElement>(null);
   const z = ZONES.find((x) => x.id === id)!;
   useEffect(() => {
     if (!ref.current) return;
-    const atNorth = id === 'hall';
-    return overlay.register(`zone:${id}`, ref.current, () => ({
-      x: z.rect.x + z.rect.w / 2,
-      y: 1.4,
-      z: atNorth ? z.rect.z + z.rect.d - 0.6 : z.rect.z + 0.2,
-    }));
+    // the hall label sits by the assistant's desk, the others at the north edge of their room
+    const at = id === 'hall' ? { x: z.rect.x + z.rect.w / 2 + 2.6, z: z.rect.z + 0.9 } : { x: z.rect.x + z.rect.w / 2, z: z.rect.z + 0.2 };
+    return overlay.register(`zone:${id}`, ref.current, () => ({ x: at.x, y: 1.4, z: at.z }), {
+      group: 'zone',
+      priority: LABEL_ORDER.indexOf(id),
+    });
   }, [id, z]);
   return (
-    <div ref={ref} className="anchor">
+    <div ref={ref} className="anchor" data-testid={`zone-${id}`}>
       <div className="inner">
-        <span className="whitespace-nowrap rounded-md px-2 py-0.5 text-[11px] font-bold text-white shadow" style={{ background: z.color }}>
-          {z.label}
+        <span className="whitespace-nowrap rounded-md px-1.5 py-0.5 text-[10px] font-bold text-white shadow sm:px-2 sm:text-[11px]" style={{ background: z.color }}>
+          <span className="hidden sm:inline">{z.label}</span>
+          <span className="sm:hidden">{z.short}</span>
         </span>
       </div>
     </div>

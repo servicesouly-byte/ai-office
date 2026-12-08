@@ -49,12 +49,14 @@ Plus ceo عبدالرحمن (the owner, not driven by a model) and sara سارة
 - Free commands in demo mode pick the nearest prepared scenario by keywords, and Sara says plainly it is a prepared scenario.
 - Recording mode: exact 16:9 / 9:16 frame, panels hidden, camera follows whoever starts working, captions at the bottom, controls fade after 3 s, shortcuts (Space, R, F, A, H, Esc, 1–4), automatic approval option.
 - Adaptive quality: average frame time; above 30 ms for 2 s steps down (high → medium: no shadows → low: no particles and lower resolution); below 18 ms for 8 s steps back up. The user can also fix a level in settings.
-- Phone support: panels become a bottom drawer under 1024 px; one finger pans, two fingers zoom and rotate.
+- Phone support: panels become a bottom drawer under 1024 px; one finger pans, two fingers zoom and rotate (touch-action none on the scene, so the page itself never zooms).
+- Upright phone (owner's feedback after phase 1): the home view looks from the south at 50° instead of the isometric 45°/35°, and fits the rooms (not the empty floor edge) to the screen width, so the office fills the width with the CEO on top and the departments below. Turning the phone re-fits the view.
+- Room labels (owner's feedback): short names on small screens, the assistant's label sits beside her desk, and the overlay nudges any label that would overlap another (hides it only if there is no room).
 - Demo outputs avoid real prices, fees or official claims; they use placeholders such as "التكلفة تُحدد بعد مراجعة الوثائق".
 
 ## Phase 1 status
 Done: items 1–10. Two scenarios: `residence` (ملف إقامة عائلية في تركيا) and `students` (باقة الطالب الجامعي وحملتها).
-Tests (18, all passing): data and seats, paths never cross walls/desks, clock/pause/speed exactness, both scenarios to the report, rejection, nearest scenario, adaptive quality, start-up/RTL/font/WebGL, click to select, employee window tabs, full run pressing the real approve button, pause/resume/speed in the browser, recording mode, automatic approval, free command note, phone layout, console free of errors.
+Tests (22, all passing): data and seats, paths never cross walls/desks, clock/pause/speed exactness, both scenarios to the report, rejection, nearest scenario, adaptive quality, start-up/RTL/font/WebGL, click to select, employee window tabs, full run pressing the real approve button, pause/resume/speed in the browser, recording mode, automatic approval, free command note, phone layout, console free of errors; on an upright phone: the office fills the width, labels never overlap, one-finger drag pans, two-finger pinch zooms, a tap selects.
 
 Not in phase 1 (belongs to later phases in the spec): live mode, server, settings for an AI key, direct messages that answer, task archive, site/video outputs.
 

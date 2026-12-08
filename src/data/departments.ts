@@ -21,10 +21,10 @@ export interface Dept {
 
 export const DEPARTMENTS: Dept[] = [
   { id: 'exec', name: 'الإدارة', short: 'الإدارة', color: '#c9a227', room: { x: 12, z: 1, w: 10, d: 7 } },
-  { id: 'civil', name: 'الأحوال المدنية', short: 'الأحوال', color: '#16a34a', room: { x: 25, z: 15, w: 7.5, d: 10 } },
+  { id: 'civil', name: 'الأحوال المدنية', short: 'الأحوال المدنية', color: '#16a34a', room: { x: 25, z: 15, w: 7.5, d: 10 } },
   { id: 'docs', name: 'الجوازات والتصديقات والترجمة', short: 'الجوازات', color: '#2563eb', room: { x: 17, z: 15, w: 7.5, d: 10 } },
-  { id: 'general', name: 'الخدمات العامة', short: 'العامة', color: '#ea580c', room: { x: 9, z: 15, w: 7.5, d: 10 } },
-  { id: 'clients', name: 'العملاء والتسويق', short: 'العملاء', color: '#9333ea', room: { x: 1, z: 15, w: 7.5, d: 10 } },
+  { id: 'general', name: 'الخدمات العامة', short: 'الخدمات العامة', color: '#ea580c', room: { x: 9, z: 15, w: 7.5, d: 10 } },
+  { id: 'clients', name: 'العملاء والتسويق', short: 'العملاء والتسويق', color: '#9333ea', room: { x: 1, z: 15, w: 7.5, d: 10 } },
 ];
 
 export const WORK_DEPTS: DeptId[] = ['civil', 'docs', 'general', 'clients'];
