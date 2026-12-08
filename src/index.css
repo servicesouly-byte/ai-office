@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Cairo Variable', 'Segoe UI', Tahoma, sans-serif;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: #0f172a;
+  color: #0f172a;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* elements placed over the scene; the overlay moves the outer element */
+.anchor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.anchor > .inner {
+  transform: translate(-50%, -100%);
+}
+
+.bubble {
+  max-width: 220px;
+  background: white;
+  border-radius: 12px;
+  padding: 4px 10px;
+  font-size: 12px;
+  line-height: 1.5;
+  box-shadow: 0 4px 14px rgb(0 0 0 / 0.18);
+  position: relative;
+  margin-bottom: 10px;
+  animation: pop 0.18s ease-out;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: white;
+  border-bottom: 0;
+}
+@keyframes pop {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+}
+
+.scroll-thin {
+  scrollbar-width: thin;
+}
+
+.caption-in {
+  animation: captionIn 0.35s ease-out;
+}
+@keyframes captionIn {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
