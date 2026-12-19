@@ -9,7 +9,7 @@
 
   "voice": {
     "source": "edge",
-    "name": "ar-YE-SalehNeural",
+    "name": "ar-SA-HamedNeural",
     "rate": "+0%",
     "pauseBetweenSentences": 0.35,
     "targetDuration": { "min": 35, "max": 45 },
